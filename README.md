@@ -16,9 +16,8 @@ HTML, CSS y JavaScript, sin frameworks ni dependencias de compilación. Se puede
 - `css/site.css` define el tema compartido; cada página tiene además su propia hoja de estilos.
 - `js/theme-tools.js` inserta el panel compartido del taller; `js/theme.js` (cargado en `<head>` para evitar el parpadeo de color) gestiona las paletas, la personalización de colores y su persistencia local.
 
-## Currículum y capturas de proyectos
+## Capturas de proyectos
 
-- **CV:** copia tu PDF como `cv/Jorge-Sanchez-Villanueva-CV.pdf`; el botón «Descargar mi CV» de Inicio apunta ahí (ver `cv/README.md`).
 - **Capturas de EntabApp:** deja las imágenes en `images/entabapp/` y añádelas a `images/entabapp/manifest.json` (ver el README de esa carpeta). Si la lista está vacía no se muestra nada.
 
 ## Idiomas (ES / EN)
