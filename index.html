@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#176a9b">
   <meta name="description" content="El rincón de Josavil en internet: proyectos, cosas sobre mí y enlaces." />
+  <!-- seo -->
+  <link rel="canonical" href="https://josavil.github.io/">
+  <link rel="alternate" hreflang="es" href="https://josavil.github.io/">
+  <link rel="alternate" hreflang="en" href="https://josavil.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://josavil.github.io/">
+  <meta property="og:locale:alternate" content="en_GB">
+  <!-- /seo -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://josavil.github.io/">
@@ -22,22 +29,41 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/gallery.css">
+  <script src="js/i18n.js"></script>
   <script src="js/theme-tools.js" defer></script>
-  <script src="js/theme.js" defer></script>
+  <script src="js/theme.js"></script>
   <script src="js/gallery.js" defer></script>
+  <script src="js/project-shots.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jorge Sánchez Villanueva",
+    "alternateName": "Josavil",
+    "jobTitle": "Desarrollador backend junior",
+    "url": "https://josavil.github.io/",
+    "image": "https://josavil.github.io/images/share-card.png",
+    "address": { "@type": "PostalAddress", "addressLocality": "Zaragoza", "addressCountry": "ES" },
+    "knowsAbout": ["Java", "Spring", "Hibernate", "SQL", "MySQL"],
+    "sameAs": ["https://github.com/Josavil"]
+  }
+  </script>
 </head>
 <body>
   <div class="site-shell home-shell">
     <header class="masthead">
+    <a class="lang-switch" href="en/" hreflang="en" lang="en">English</a>
       <p class="eyebrow">Portfolio personal · Zaragoza, España</p>
       <h1>Hola, soy Jorge.</h1>
       <p>Desarrollador de software con interés en backend, aplicaciones útiles y todo lo que merece un pequeño rincón en internet.</p>
+      <p><a class="project-link cv-button" href="cv/Jorge-Sanchez-Villanueva-CV.pdf" download>Descargar mi CV (PDF)</a></p>
     </header>
 
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#sobre-mi">Sobre mí</a>
+      <a href="bitacora.html">Bitácora</a>
       <a href="gallery.html">Fotos</a>
       <a href="games.html">Juegos</a>
       <a href="#enlaces">Enlaces</a>
@@ -56,6 +82,7 @@
             <article class="project-card">
               <h3>EntabApp</h3>
               <p>Aplicación para ayudar a un grupo Scout a coordinar tareas y actividades, con calendario, inventario, control de facturas y una pizarra colaborativa.</p>
+              <div class="project-shots" data-shots="images/entabapp/manifest.json" hidden></div>
             </article>
             <article class="project-card">
               <h3>downloadsOrganizer</h3>
@@ -116,6 +143,7 @@
         <section class="sidebar-box" id="enlaces">
           <h2>También estoy en</h2>
           <ul class="link-list">
+            <li><a href="cv/Jorge-Sanchez-Villanueva-CV.pdf" download>Descargar mi currículum</a></li>
             <li><a href="https://github.com/Josavil">Mi perfil de GitHub</a></li>
             <li><a href="https://github.com/Josavil?tab=repositories">Todos mis repositorios</a></li>
             <li><a href="games.html">Explorar los juegos</a></li>

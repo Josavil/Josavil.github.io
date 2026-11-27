@@ -1,10 +1,14 @@
 (() => {
+  const { t } = window.i18n;
   const storageKey = "josavil-site-style-v1";
-  const colorInputs = [...document.querySelectorAll("[data-color]")];
-  const presetSelect = document.querySelector("#theme-preset");
-  const colorControls = document.querySelector("#theme-colors");
-  const status = document.querySelector("#theme-status");
-  const resetButton = document.querySelector("#theme-reset");
+  // This script is loaded synchronously in <head> so the saved palette is applied
+  // before the first paint. The panel UI (created by theme-tools.js) is wired up
+  // later, on DOMContentLoaded.
+  let colorInputs = [];
+  let presetSelect = null;
+  let colorControls = null;
+  let status = null;
+  let resetButton = null;
   const root = document.documentElement;
   const customProperties = {
     "page-bg": "--page-bg",
@@ -92,6 +96,12 @@
   let customColors = {};
   let storageAvailable = true;
 
+  let pendingStatus = "";
+  function setStatus(text) {
+    if (status) status.textContent = text;
+    else pendingStatus = text;
+  }
+
   function applyPalette(palette) {
     Object.entries(palette).forEach(([name, value]) => {
       root.style.setProperty(`--${name}`, value);
@@ -112,10 +122,10 @@
         customBasePreset,
         custom: customColors
       }));
-      status.textContent = "Estilo guardado en este navegador.";
+      setStatus(t("themeSaved"));
     } catch {
       storageAvailable = false;
-      status.textContent = "El estilo se aplica, pero el navegador no permite guardarlo.";
+      setStatus(t("themeNoStorage"));
     }
   }
 
@@ -158,7 +168,7 @@
     const headerText = readableText(customColors.blue || palette.blue);
     root.style.setProperty("--header-text", headerText);
     root.style.setProperty("--header-subtext", headerText);
-    colorControls.hidden = false;
+    if (colorControls) colorControls.hidden = false;
     updateInputs();
   }
 
@@ -175,14 +185,14 @@
       captureCurrentColors();
     }
     selectedPreset = preset;
-    presetSelect.value = preset;
+    if (presetSelect) presetSelect.value = preset;
 
     if (preset === "custom") {
       applyPalette(colors[customBasePreset] || colors.classic);
       applyCustomColors();
     } else {
       applyPalette(colors[preset]);
-      colorControls.hidden = true;
+      if (colorControls) colorControls.hidden = true;
     }
 
     if (shouldSave) saveSettings();
@@ -203,37 +213,55 @@
       }
     } catch {
       storageAvailable = false;
-      status.textContent = "No se pudieron cargar las preferencias de estilo.";
+      setStatus(t("themeLoadError"));
     }
   }
 
-  presetSelect.addEventListener("change", () => choosePreset(presetSelect.value));
+  function bindPanel() {
+    colorInputs = [...document.querySelectorAll("[data-color]")];
+    presetSelect = document.querySelector("#theme-preset");
+    colorControls = document.querySelector("#theme-colors");
+    status = document.querySelector("#theme-status");
+    resetButton = document.querySelector("#theme-reset");
+    if (!presetSelect || !colorControls || !status || !resetButton) return;
 
-  colorInputs.forEach((input) => {
-    input.addEventListener("input", () => {
-      if (selectedPreset !== "custom") captureCurrentColors();
-      selectedPreset = "custom";
-      presetSelect.value = "custom";
-      colorControls.hidden = false;
-      customColors[input.dataset.color] = input.value;
-      applyCustomColors();
-      saveSettings();
+    presetSelect.value = selectedPreset;
+    colorControls.hidden = selectedPreset !== "custom";
+    if (selectedPreset === "custom") updateInputs();
+
+    presetSelect.addEventListener("change", () => choosePreset(presetSelect.value));
+
+    colorInputs.forEach((input) => {
+      input.addEventListener("input", () => {
+        if (selectedPreset !== "custom") captureCurrentColors();
+        selectedPreset = "custom";
+        presetSelect.value = "custom";
+        colorControls.hidden = false;
+        customColors[input.dataset.color] = input.value;
+        applyCustomColors();
+        saveSettings();
+      });
     });
-  });
 
-  resetButton.addEventListener("click", () => {
-    customColors = {};
-    customBasePreset = "classic";
-    selectedPreset = "classic";
-    choosePreset("classic");
-    status.textContent = storageAvailable
-      ? "Estilo original restaurado."
-      : "Estilo original restaurado en esta página.";
-  });
+    resetButton.addEventListener("click", () => {
+      customColors = {};
+      customBasePreset = "classic";
+      selectedPreset = "classic";
+      choosePreset("classic");
+      setStatus(storageAvailable
+        ? t("themeResetDone")
+        : t("themeResetDonePage"));
+    });
+
+    if (!storageAvailable && !pendingStatus) {
+      pendingStatus = t("themeSessionOnly");
+    }
+    if (pendingStatus) status.textContent = pendingStatus;
+  }
 
   loadSettings();
   choosePreset(selectedPreset, false);
-  if (!storageAvailable && !status.textContent) {
-    status.textContent = "Las preferencias solo durarán mientras esta página esté abierta.";
-  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindPanel);
+  else bindPanel();
 })();

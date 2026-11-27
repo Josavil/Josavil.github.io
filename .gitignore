@@ -1,0 +1,9 @@
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Original full-size photos (large, may contain private EXIF data).
+# Only the optimized WebP versions are published.
+images/gallery/originals/*
+!images/gallery/originals/.gitkeep

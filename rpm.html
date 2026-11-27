@@ -5,16 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#176a9b">
   <meta name="description" content="Prueba de reflejos: mide tus clics por minuto en este minijuego.">
-  <title>Prueba de clics — el rincón de Jorge</title>
+  <!-- seo -->
+  <link rel="canonical" href="https://josavil.github.io/rpm.html">
+  <link rel="alternate" hreflang="es" href="https://josavil.github.io/rpm.html">
+  <link rel="alternate" hreflang="en" href="https://josavil.github.io/en/rpm.html">
+  <link rel="alternate" hreflang="x-default" href="https://josavil.github.io/rpm.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:url" content="https://josavil.github.io/rpm.html">
+  <meta property="og:title" content="Prueba de clics — Josavil">
+  <meta property="og:description" content="Prueba de reflejos: mide tus clics por minuto en este minijuego.">
+  <meta property="og:image" content="https://josavil.github.io/images/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /seo -->
+  <title>Prueba de clics — Josavil</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/rpm.css">
+  <script src="js/i18n.js"></script>
   <script src="js/theme-tools.js" defer></script>
-  <script src="js/theme.js" defer></script>
+  <script src="js/theme.js"></script>
 </head>
 <body>
   <div class="site-shell">
     <header class="page-header">
+    <a class="lang-switch" href="en/rpm.html" hreflang="en" lang="en">English</a>
       <a class="back-link" href="games.html">« Volver a los juegos</a>
       <h1>Prueba de clics</h1>
       <p>¿Cuántos puntos puedes acertar en 15 segundos?</p>
@@ -55,110 +71,6 @@
       ¿Tienes buen pulso? ¡A ver cuántos aciertas!
     </footer>
   </div>
-  <script>
-    const roundDuration = 15;
-    const playfield = document.querySelector("#playfield");
-    const target = document.querySelector("#target");
-    const fieldMessage = document.querySelector("#field-message");
-    const timeDisplay = document.querySelector("#time");
-    const hitsDisplay = document.querySelector("#hits");
-    const rateDisplay = document.querySelector("#rate");
-    const result = document.querySelector("#result");
-    const rating = document.querySelector("#rating");
-    const startButton = document.querySelector("#start");
-    const againButton = document.querySelector("#again");
-    let hits = 0;
-    let startedAt = 0;
-    let endAt = 0;
-    let timerId = null;
-    let previousPosition = null;
-
-    function ratePerformance(clicksPerMinute) {
-      if (clicksPerMinute < 20) {
-        return "Calentando motores: ¡todo gran récord empieza con un clic!";
-      }
-      if (clicksPerMinute < 40) {
-        return "Buen ritmo: ¡ya tienes el clic en la punta de los dedos!";
-      }
-      if (clicksPerMinute < 60) {
-        return "Reflejos rápidos: ¡ese punto no tuvo escapatoria!";
-      }
-      return "¡Velocidad de rayo! Tu ratón va a pedirte un descanso.";
-    }
-
-    function moveTarget() {
-      const padding = 28;
-      const width = playfield.clientWidth;
-      const height = playfield.clientHeight;
-      let position;
-
-      do {
-        position = {
-          x: padding + Math.random() * Math.max(0, width - padding * 2),
-          y: padding + Math.random() * Math.max(0, height - padding * 2)
-        };
-      } while (
-        previousPosition &&
-        Math.hypot(position.x - previousPosition.x, position.y - previousPosition.y) < Math.min(width, height) * 0.25
-      );
-
-      previousPosition = position;
-      target.style.left = `${(position.x / width) * 100}%`;
-      target.style.top = `${(position.y / height) * 100}%`;
-    }
-
-    function finishRound() {
-      clearInterval(timerId);
-      timerId = null;
-      target.hidden = true;
-      fieldMessage.hidden = false;
-      startButton.hidden = true;
-      againButton.hidden = false;
-      timeDisplay.textContent = "0 s";
-
-      const elapsedSeconds = Math.max((endAt - startedAt) / 1000, 0.001);
-      const clicksPerMinute = Math.round((hits / elapsedSeconds) * 60);
-      rateDisplay.textContent = `${clicksPerMinute} RPM`;
-      result.textContent = `¡Has acertado ${hits} ${hits === 1 ? "punto" : "puntos"}! Tu ritmo fue de ${clicksPerMinute} clics por minuto (RPM).`;
-      rating.textContent = ratePerformance(clicksPerMinute);
-      againButton.focus();
-    }
-
-    function updateTimer() {
-      const remaining = Math.max(0, endAt - performance.now());
-      timeDisplay.textContent = `${(remaining / 1000).toFixed(1)} s`;
-      if (remaining === 0) finishRound();
-    }
-
-    function startRound() {
-      clearInterval(timerId);
-      hits = 0;
-      previousPosition = null;
-      hitsDisplay.textContent = "0";
-      rateDisplay.textContent = "— RPM";
-      result.textContent = "";
-      rating.textContent = "";
-      startButton.hidden = true;
-      againButton.hidden = true;
-      fieldMessage.hidden = true;
-      target.hidden = false;
-      startedAt = performance.now();
-      endAt = startedAt + roundDuration * 1000;
-      moveTarget();
-      target.focus();
-      updateTimer();
-      timerId = setInterval(updateTimer, 50);
-    }
-
-    target.addEventListener("click", () => {
-      if (timerId === null) return;
-      hits += 1;
-      hitsDisplay.textContent = String(hits);
-      moveTarget();
-    });
-
-    startButton.addEventListener("click", startRound);
-    againButton.addEventListener("click", startRound);
-  </script>
+  <script src="js/rpm.js" defer></script>
 </body>
 </html>

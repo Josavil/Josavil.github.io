@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: JavaScript syntax check
+        run: |
+          for f in js/*.js; do node --check "$f"; done
+
+      - name: Validate gallery and screenshot manifests
+        run: |
+          node -e "
+            for (const f of ['images/gallery/manifest.json', 'images/entabapp/manifest.json']) {
+              const data = JSON.parse(require('fs').readFileSync(f, 'utf8'));
+              if (!Array.isArray(data)) throw new Error(f + ' must be an array');
+              for (const item of data) {
+                for (const key of Object.values(item)) {
+                  if (typeof key === 'string' && key.startsWith('images/') && !require('fs').existsSync(key))
+                    throw new Error('Missing file referenced in ' + f + ': ' + key);
+                }
+              }
+            }"
+
+      - name: Check the bitácora is built and up to date
+        run: |
+          python3 scripts/build-bitacora.py
+          git diff --exit-code -- bitacora bitacora.html en feed.xml sitemap.xml || (echo "Run scripts/build-bitacora.py and commit the result." && exit 1)
+
+      - name: Validate HTML
+        run: |
+          shopt -s nullglob globstar
+          npx --yes html-validate@9 --config .htmlvalidate.json **/*.html
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir "$GITHUB_WORKSPACE" "**/*.html"
+          fail: true

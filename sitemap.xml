@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://josavil.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/games.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/games.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/games.html"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/en/games.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/games.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/games.html"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/sudoku.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/sudoku.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/sudoku.html"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/en/sudoku.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/sudoku.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/sudoku.html"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/rpm.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/rpm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/rpm.html"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/en/rpm.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/rpm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/rpm.html"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/gallery.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/en/gallery.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/bitacora.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/bitacora.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/bitacora.html"/>
+  </url>
+  <url>
+    <loc>https://josavil.github.io/en/bitacora.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josavil.github.io/bitacora.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josavil.github.io/en/bitacora.html"/>
+  </url>
+</urlset>

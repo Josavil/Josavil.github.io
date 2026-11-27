@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 GALLERY_DIR = ROOT / "images" / "gallery"
+ORIGINALS_DIR = GALLERY_DIR / "originals"
 SUPPORTED_EXTENSIONS = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"}
 
 
 def main():
+    if shutil.which("magick") is None:
+        raise SystemExit("ImageMagick (the `magick` command) is required. Install it and try again.")
+    ORIGINALS_DIR.mkdir(parents=True, exist_ok=True)
     sources = sorted(
         (
             path
-            for path in GALLERY_DIR.iterdir()
+            for path in ORIGINALS_DIR.iterdir()
             if path.is_file() and path.suffix.lower() in SUPPORTED_EXTENSIONS
         ),
         key=lambda path: path.name.casefold(),

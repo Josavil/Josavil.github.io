@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176a9b">
+  <meta name="description" content="Reflex test: measure your clicks per minute in this mini-game.">
+  <!-- seo -->
+  <link rel="canonical" href="https://josavil.github.io/en/rpm.html">
+  <link rel="alternate" hreflang="es" href="https://josavil.github.io/rpm.html">
+  <link rel="alternate" hreflang="en" href="https://josavil.github.io/en/rpm.html">
+  <link rel="alternate" hreflang="x-default" href="https://josavil.github.io/rpm.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:url" content="https://josavil.github.io/en/rpm.html">
+  <meta property="og:title" content="Click test — Josavil">
+  <meta property="og:description" content="Reflex test: measure your clicks per minute in this mini-game.">
+  <meta property="og:image" content="https://josavil.github.io/images/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /seo -->
+  <title>Click test — Josavil</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/rpm.css">
+  <script src="../js/i18n.js"></script>
+  <script src="../js/theme-tools.js" defer></script>
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="page-header">
+    <a class="lang-switch" href="../rpm.html" hreflang="es" lang="es">Español</a>
+      <a class="back-link" href="games.html">« Back to the games</a>
+      <h1>Click test</h1>
+      <p>How many dots can you hit in 15 seconds?</p>
+    </header>
+
+    <main class="page-main">
+      <p class="instructions"><strong>How to play:</strong> press “Start” and click or tap the orange dot every time it appears in a new place. At the end you will see your pace in clicks per minute (RPM). It is a short reflex test, not an official measurement.</p>
+
+      <div class="scoreboard" aria-label="Scoreboard">
+        <p>Time<strong id="time">15 s</strong></p>
+        <p>Hits<strong id="hits">0</strong></p>
+        <p>Pace<strong id="rate">— RPM</strong></p>
+      </div>
+
+      <details class="rating-guide">
+        <summary>What counts as a good result?</summary>
+        <p>This is a rough scale for this mini-game, not an official ranking: under 20 RPM, warming up; 20–39, good pace; 40–59, fast reflexes; 60 or more, lightning speed!</p>
+      </details>
+
+      <div class="playfield" id="playfield" aria-label="Play area">
+        <button class="target" id="target" type="button" aria-label="Hit the dot" hidden></button>
+        <div class="field-message" id="field-message">
+          <p>The dot will change position after every hit.</p>
+        </div>
+      </div>
+
+      <div class="controls rpm-controls">
+        <button class="button" id="start" type="button">Start</button>
+        <button class="button secondary" id="again" type="button" hidden>Play again</button>
+      </div>
+      <div id="round-summary" role="status" aria-live="polite">
+        <p id="result"></p>
+        <p id="rating"></p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      Steady hands? Let's see how many you hit!
+    </footer>
+  </div>
+  <script src="../js/rpm.js" defer></script>
+</body>
+</html>

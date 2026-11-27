@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176a9b">
+  <meta name="description" content="Play Sudoku in Josavil's corner.">
+  <!-- seo -->
+  <link rel="canonical" href="https://josavil.github.io/en/sudoku.html">
+  <link rel="alternate" hreflang="es" href="https://josavil.github.io/sudoku.html">
+  <link rel="alternate" hreflang="en" href="https://josavil.github.io/en/sudoku.html">
+  <link rel="alternate" hreflang="x-default" href="https://josavil.github.io/sudoku.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:url" content="https://josavil.github.io/en/sudoku.html">
+  <meta property="og:title" content="Sudoku — Josavil">
+  <meta property="og:description" content="Play Sudoku in Josavil's corner.">
+  <meta property="og:image" content="https://josavil.github.io/images/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /seo -->
+  <title>Sudoku — Josavil</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/sudoku.css">
+  <script src="../js/i18n.js"></script>
+  <script src="../js/theme-tools.js" defer></script>
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="page-header">
+    <a class="lang-switch" href="../sudoku.html" hreflang="es" lang="es">Español</a>
+      <a class="back-link" href="games.html">« Back to the games</a>
+      <h1>Sudoku</h1>
+      <p>A classic for taking a break. Go for it!</p>
+    </header>
+
+    <main class="page-main">
+      <p class="instructions"><strong>How to play:</strong> fill the grid so that every row, column and 3 × 3 block contains the numbers 1 to 9. Type a number in an empty cell; use the arrow keys to move around.</p>
+      <div class="board-wrap">
+        <div class="board" id="board" role="group" aria-label="Sudoku board"></div>
+        <div class="controls sudoku-controls">
+          <button type="button" class="button secondary" id="new-game">New game</button>
+          <button type="button" class="button secondary" id="hint">Give me a hint</button>
+          <button type="button" class="button" id="check">Check</button>
+          <button type="button" class="button secondary" id="clear">Clear my answers</button>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      One more game in my small corner of the internet.
+      <small class="ai-note">Developed in collaboration with AI</small>
+    </footer>
+  </div>
+  <script src="../js/sudoku.js" defer></script>
+</body>
+</html>

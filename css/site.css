@@ -250,3 +250,21 @@ input:focus-visible {
   color: var(--muted);
   font-size: 11px;
 }
+
+.page-header { position: relative; }
+
+.lang-switch {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 1;
+  padding: 2px 9px;
+  color: var(--header-text);
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  border: 1px solid var(--header-text);
+  border-radius: 3px;
+}
+
+.lang-switch:hover { color: var(--header-text); background: var(--header-decoration); }
